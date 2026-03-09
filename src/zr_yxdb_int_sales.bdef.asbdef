@@ -1,0 +1,55 @@
+managed implementation in class ZBP_R_YXDB_INT_SALES unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_YXDB_INT_SALES alias ZrYxdbIntSales
+persistent table ZYX_DB_INT_SALES
+extensible
+draft table ZYXDB_INT_SLES_D
+etag master LocalLastChanged
+lock master total etag LastChangedAt
+authorization master( global )
+{
+  field ( mandatory : create )
+   CustomerID;
+
+  field ( readonly )
+   UUID,
+   CreatedBy,
+   CreatedAt,
+   LastChangedBy,
+   LastChangedAt,
+   LocalLastChanged;
+
+  field ( numbering : managed )
+   UUID;
+
+  field ( readonly : update )
+   CustomerID;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZYX_DB_INT_SALES corresponding extensible
+  {
+    UUID = UUID;
+    CustomerID = CUSTOMER_ID;
+    Amount = AMOUNT;
+    Currency = CURRENCY;
+    DocumentDate = DOCUMENT_DATE;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LastChangedBy = LAST_CHANGED_BY;
+    LastChangedAt = LAST_CHANGED_AT;
+    LocalLastChanged = LOCAL_LAST_CHANGED;
+  }
+
+}

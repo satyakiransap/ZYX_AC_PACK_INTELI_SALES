@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_YXDB_INT_SALES'
+@MappingRole: true
+define role ZC_YXDB_INT_SALES {
+  grant select on ZC_YXDB_INT_SALES
+  where INHERITING CONDITIONS FROM ENTITY ZR_YXDB_INT_SALES REPLACING { ROOT WITH _BaseEntity };
+}

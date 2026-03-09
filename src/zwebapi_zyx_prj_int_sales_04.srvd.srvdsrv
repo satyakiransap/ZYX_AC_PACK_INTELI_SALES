@@ -1,0 +1,4 @@
+@EndUserText.label: 'service Def'
+define service ZWEBAPI_ZYX_PRJ_INT_SALES_04 {
+  expose ZC_YXDB_INT_SALES;
+}

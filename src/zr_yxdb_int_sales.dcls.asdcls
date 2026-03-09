@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZR_YXDB_INT_SALES'
+@MappingRole: true
+define role ZR_YXDB_INT_SALES {
+  grant select on ZR_YXDB_INT_SALES
+  where TRUE;
+}
